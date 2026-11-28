@@ -1,0 +1,1688 @@
+﻿<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M_Visuals AR · Boshqaruv paneli</title>
+<style>
+  :root {
+    --bg: #f3f4f6;
+    --card: #ffffff;
+    --fg: #18181b;
+    --muted: #71717a;
+    --line: #e4e4e7;
+    --nav: #1b1c20;
+    --accent: #f5b400;
+    --accent-hover: #e0a400;
+    --accent-fg: #18181b;
+    --ok: #10b981;
+    --bad: #ef4444;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 14px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+
+  /* TOP NAVBAR */
+  header.topbar {
+    background: var(--nav);
+    color: #fff;
+    padding: 12px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+    flex-wrap: wrap;
+  }
+  .nav-left { display: flex; align-items: center; gap: 20px; }
+  .brand {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .brand span {
+    background: var(--accent);
+    color: #18181b;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 6px;
+  }
+  .btn-create-nav {
+    background: transparent;
+    color: var(--accent);
+    border: 1.5px solid var(--accent);
+    border-radius: 999px;
+    padding: 7px 18px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.18s;
+  }
+  .btn-create-nav:hover, .btn-create-nav.active { background: var(--accent); color: #18181b; }
+  .nav-link {
+    color: #e4e4e7;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .nav-link:hover { color: var(--accent); }
+  .nav-right { display: flex; align-items: center; gap: 16px; }
+  .btn-logout {
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-logout:hover { background: rgba(239,68,68,0.25); border-color: #ef4444; }
+
+  main { max-width: 1220px; margin: 0 auto; padding: 28px 24px 80px; }
+
+  /* LOGIN */
+  #login {
+    max-width: 390px;
+    margin: 14vh auto;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+  }
+  #login h2 { margin: 0 0 6px; font-size: 20px; }
+  #login p.sub { margin: 0 0 18px; color: var(--muted); font-size: 13px; }
+
+  /* INPUTS & BUTTONS */
+  label { display: block; font-weight: 600; margin: 0 0 6px; font-size: 13px; }
+  input[type=text], input[type=password] {
+    width: 100%;
+    padding: 11px 16px;
+    font: inherit;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #fafafa;
+    color: var(--fg);
+    outline: none;
+  }
+  input[type=text]:focus, input[type=password]:focus {
+    border-color: var(--accent);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(245,180,0,0.15);
+  }
+  button.primary {
+    background: var(--accent);
+    color: var(--accent-fg);
+    border: none;
+    font: inherit;
+    font-weight: 700;
+    padding: 10px 18px;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+  button.primary:hover:not(:disabled) { background: var(--accent-hover); }
+  button.primary:disabled { opacity: 0.5; cursor: not-allowed; }
+  button.ghost {
+    background: #fff;
+    border: 1px solid var(--line);
+    color: var(--fg);
+    font: inherit;
+    font-weight: 600;
+    padding: 9px 14px;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+  button.ghost:hover { background: #f4f4f5; }
+
+  /* STORIES AR CREATE VIEW (ALOHIDA SAHIFA) */
+  .create-center-card {
+    max-width: 580px;
+    margin: 0 auto;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 26px;
+    padding: 32px 30px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.04);
+  }
+  .pill-input {
+    border-radius: 999px !important;
+    padding: 12px 20px !important;
+    background: #fff !important;
+  }
+  .btn-clear-outline {
+    display: inline-block;
+    min-width: 180px;
+    background: #fff;
+    border: 1.5px solid var(--fg);
+    color: var(--fg);
+    border-radius: 999px;
+    padding: 10px 24px;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+  }
+  .btn-clear-outline:hover { background: var(--fg); color: #fff; }
+
+  .bar { height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; margin: 14px 0 12px; }
+  .bar > i { display: block; height: 100%; width: 0; background: var(--accent); transition: width 0.2s; }
+  .steps div { margin: 4px 0; font-size: 13px; }
+
+  /* TOOLBAR */
+  .page-title { font-size: 22px; font-weight: 700; margin: 0 0 18px; }
+  .toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+  }
+  .search-box { position: relative; flex: 1; min-width: 240px; max-width: 380px; }
+  .search-box input { border-radius: 999px; padding-left: 38px; background: #fff; }
+  .search-box svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--muted); }
+  .filters { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .filters span { font-size: 13px; font-weight: 600; color: var(--muted); margin-right: 4px; }
+  .pill {
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--fg);
+    border-radius: 999px;
+    padding: 6px 15px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .pill.active { background: var(--nav); color: #fff; border-color: var(--nav); }
+
+  /* 4-COLUMN GRID */
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  @media (max-width: 1060px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 780px)  { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 500px)  { .grid { grid-template-columns: 1fr; } }
+
+  .album-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
+  }
+  .album-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 26px rgba(0,0,0,0.09);
+    border-color: #d4d4d8;
+  }
+
+  .card-banner {
+    background: linear-gradient(135deg, #27272a 0%, #18181b 100%);
+    color: #fff;
+    padding: 15px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    min-height: 106px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .card-banner:hover { background: linear-gradient(135deg, #323236 0%, #1f1f23 100%); }
+  .card-meta { flex: 1; min-width: 0; }
+  .card-id { font-size: 11px; color: #a1a1aa; font-family: ui-monospace, monospace; margin-bottom: 3px; }
+  .card-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+    text-transform: uppercase;
+    line-height: 1.3;
+    word-break: break-word;
+    margin-bottom: 8px;
+  }
+  .card-banner:hover .card-title { color: var(--accent); }
+  .badge-status {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    padding: 3px 8px;
+    border-radius: 5px;
+    text-transform: uppercase;
+  }
+  .badge-ready { background: #10b981; color: #fff; }
+  .badge-wait  { background: #ef4444; color: #fff; }
+
+  .card-count {
+    text-align: center;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px;
+    padding: 6px 10px;
+    min-width: 52px;
+  }
+  .card-count b { display: block; font-size: 18px; line-height: 1.1; color: #fff; }
+  .card-count span { font-size: 10px; color: #d4d4d8; }
+
+  .card-body {
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid var(--line);
+    flex: 1;
+    cursor: pointer;
+  }
+  .card-qr {
+    width: 64px;
+    height: 64px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 4px;
+    background: #fff;
+    flex-shrink: 0;
+  }
+  .card-link-box { min-width: 0; flex: 1; }
+  .card-link {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #2563eb;
+    text-decoration: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 6px;
+  }
+  .card-link:hover { text-decoration: underline; }
+  .btn-copy {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: #fafafa;
+    color: var(--fg);
+    cursor: pointer;
+  }
+  .btn-copy:hover { background: #f4f4f5; }
+
+  .card-footer {
+    padding: 10px 14px;
+    background: #fafafa;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .act-group { display: flex; gap: 6px; }
+  .btn-sm {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--fg);
+    cursor: pointer;
+  }
+  .btn-sm:hover { border-color: #18181b; background: #18181b; color: #fff; }
+  .btn-del {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid #fecaca;
+    background: #fef2f2;
+    color: #dc2626;
+    cursor: pointer;
+  }
+  .btn-del:hover { background: #dc2626; color: #fff; border-color: #dc2626; }
+
+  /* 2. ALBOM ICHKI SAHIFASI (Stories AR uslubida: View + Edit) */
+  .back-bar { margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; }
+  .btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 8px 16px;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--fg);
+    cursor: pointer;
+  }
+  .btn-back:hover { background: #18181b; color: #fff; border-color: #18181b; }
+
+  .detail-layout {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 22px;
+    align-items: start;
+  }
+  @media (max-width: 900px) { .detail-layout { grid-template-columns: 1fr; } }
+
+  .detail-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 24px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+    margin-bottom: 18px;
+  }
+
+  /* Stories AR Step bar */
+  .step-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+  .step-tab {
+    flex: 1;
+    max-width: 170px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .step-tab::after {
+    content: "";
+    display: block;
+    height: 6px;
+    border-radius: 99px;
+    background: var(--line);
+    margin-top: 5px;
+  }
+  .step-tab.active { color: var(--fg); }
+  .step-tab.active::after { background: var(--accent); }
+
+  .detail-heading {
+    text-align: center;
+    font-size: 20px;
+    font-weight: 800;
+    margin: 0 0 20px;
+  }
+
+  /* Juftlik qatori (chap: rasm, o'ng: video) */
+  .pair-block { margin-bottom: 20px; }
+  .pair-num {
+    font-size: 14px;
+    font-weight: 800;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .pair-boxes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  @media (max-width: 600px) { .pair-boxes { grid-template-columns: 1fr; } }
+
+  .media-box {
+    position: relative;
+    background: #141417;
+    border-radius: 16px;
+    overflow: hidden;
+    height: 190px;
+    border: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .media-box img, .media-box video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .media-badge-name {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(0,0,0,0.65);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 6px;
+    max-width: 72%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    pointer-events: none;
+  }
+  .hover-hint {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    background: rgba(0,0,0,0.65);
+    color: #fff;
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 99px;
+    pointer-events: none;
+  }
+  .media-box:hover .hover-hint { opacity: 0; }
+
+  .media-edit-overlay {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    display: flex;
+    gap: 6px;
+  }
+  .icon-btn {
+    background: rgba(255,255,255,0.92);
+    color: #18181b;
+    border: 0;
+    border-radius: 8px;
+    padding: 6px 9px;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+  }
+  .icon-btn:hover { background: var(--accent); }
+
+  /* Add photo / Add video va Bulk upload qutilari */
+  .add-slot-box {
+    background: #fafafa;
+    border: 2px dashed #d4d4d8;
+    border-radius: 16px;
+    height: 165px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: var(--muted);
+    cursor: pointer;
+    transition: 0.15s;
+    text-align: center;
+    padding: 12px;
+    position: relative;
+    overflow: hidden;
+  }
+  .add-slot-box:hover, .add-slot-box.over { border-color: var(--accent); background: rgba(245,180,0,0.08); color: var(--fg); }
+  .add-slot-box img, .add-slot-box video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .add-slot-box .slot-label {
+    position: relative;
+    z-index: 2;
+    background: rgba(255,255,255,0.92);
+    padding: 4px 12px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--fg);
+  }
+
+  .bulk-box {
+    border: 2px dashed #d4d4d8;
+    border-radius: 16px;
+    padding: 24px 16px;
+    text-align: center;
+    color: var(--muted);
+    cursor: pointer;
+    background: #fafafa;
+    transition: 0.15s;
+  }
+  .bulk-box:hover, .bulk-box.over { border-color: var(--accent); background: rgba(245,180,0,0.08); color: var(--fg); }
+
+  /* O'ng ustun */
+  .info-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 13px;
+  }
+  .info-row:last-of-type { border-bottom: 0; }
+  .info-row span { color: var(--muted); }
+  .info-row b { font-weight: 700; }
+
+  .btn-outline-pill {
+    width: 100%;
+    background: #fff;
+    border: 1.5px solid var(--fg);
+    color: var(--fg);
+    border-radius: 999px;
+    padding: 11px 16px;
+    font-weight: 800;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    cursor: pointer;
+    text-align: center;
+    display: block;
+    text-decoration: none;
+    margin-top: 14px;
+  }
+  .btn-outline-pill:hover { background: var(--fg); color: #fff; }
+
+  .btn-save-yellow {
+    width: 100%;
+    background: linear-gradient(180deg, #ffcf40 0%, #f5b400 100%);
+    color: #18181b;
+    border: 0;
+    border-radius: 999px;
+    padding: 13px 18px;
+    font-weight: 800;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(245,180,0,0.35);
+    margin-top: 14px;
+  }
+  .btn-save-yellow:hover:not(:disabled) { filter: brightness(1.03); }
+  .btn-save-yellow:disabled { opacity: 0.55; cursor: not-allowed; box-shadow: none; }
+
+  .link-copy-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: #f4f4f5;
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-top: 12px;
+  }
+  .link-copy-bar span {
+    font-size: 12px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .qr-big-wrap { text-align: center; padding: 10px 0 4px; }
+  .qr-big-wrap img {
+    width: 170px;
+    height: 170px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 8px;
+    background: #fff;
+  }
+
+  .muted { color: var(--muted); font-size: 13px; }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .ok { color: var(--ok); } .bad { color: var(--bad); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+
+<!-- KIRISH -->
+<section id="login" hidden>
+  <h2>M_Visuals AR</h2>
+  <p class="sub">Boshqaruv paneliga kirish uchun parolni kiriting</p>
+  <form id="loginForm">
+    <label for="pw">Administrator paroli</label>
+    <input type="password" id="pw" autocomplete="current-password" autofocus>
+    <p class="bad" id="loginErr" style="min-height:1.2em;margin:8px 0;font-size:13px"></p>
+    <button class="primary" style="width:100%">Kirish</button>
+  </form>
+</section>
+
+<!-- ASOSIY PANEL -->
+<div id="app" hidden>
+  <header class="topbar">
+    <div class="nav-left">
+      <a class="brand" id="navHome">M_Visuals <span>AR</span></a>
+      <button class="btn-create-nav" id="toggleCreate">+ Yangi albom</button>
+      <a class="nav-link" id="navAlbums">Mening AR albomlarim</a>
+    </div>
+    <div class="nav-right">
+      <button class="btn-logout" id="logout">Chiqish</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1-KO'RINISH: BARCHA ALBOMLAR RO'YXATI -->
+    <div id="gridView">
+      <h1 class="page-title">Mening AR albomlarim</h1>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input type="text" id="searchInput" placeholder="Albom nomi yoki ID bo'yicha qidirish…">
+        </div>
+
+        <div class="filters">
+          <span>Saralash:</span>
+          <button class="pill active" data-filter="all">BARCHASI</button>
+          <button class="pill" data-filter="ready">TAYYOR</button>
+          <button class="pill" data-filter="wait">TAYYOR EMAS</button>
+        </div>
+      </div>
+
+      <div id="list" class="grid"></div>
+      <p id="emptyMsg" class="muted" hidden style="text-align:center;padding:40px 0">Albomlar topilmadi.</p>
+    </div>
+
+    <!-- 2-KO'RINISH: STORIES AR USLUBIDAGI YANGI ALBOM YARATISH SAHIFASI -->
+    <div id="createView" hidden>
+      <div class="back-bar">
+        <button class="btn-back" id="backFromCreate">← Mening AR albomlarim</button>
+      </div>
+
+      <div class="create-center-card">
+        <div class="step-tabs">
+          <div class="step-tab active">1-qadam</div>
+          <div class="step-tab">2-qadam</div>
+        </div>
+
+        <h2 class="detail-heading" style="margin-bottom:6px">1-qadam: Rasm + Video yuklash</h2>
+        <p class="muted" style="text-align:center;margin:0 0 20px">Juftliklar fayl nomi bo'yicha avtomatik moslanadi: <code>01.jpg</code> + <code>01.mp4</code></p>
+
+        <div style="margin-bottom:20px">
+          <label for="pname">AR-albom nomi</label>
+          <input type="text" id="pname" class="pill-input" placeholder="Masalan: 11-A sinf, TDTrU 2026" maxlength="120">
+        </div>
+
+        <!-- Qo'shilgan rasm+video juftliklari -->
+        <div id="createPairsList"></div>
+        <p class="muted" id="pairNote" style="text-align:center"></p>
+
+        <!-- Stories AR: Yonma-yon + Rasm qo'shish va + Video qo'shish -->
+        <div class="pair-boxes">
+          <div class="add-slot-box" id="createSingleImgBox">
+            <span style="font-size:24px">📷</span>
+            <span class="slot-label">+ Rasm qo'shish</span>
+          </div>
+          <div class="add-slot-box" id="createSingleVidBox">
+            <span style="font-size:24px">🎬</span>
+            <span class="slot-label">+ Video qo'shish</span>
+          </div>
+        </div>
+
+        <div style="text-align:center;margin:16px 0;font-size:12px;color:var(--muted);font-weight:700">YOKI</div>
+
+        <!-- Stories AR: Bulk upload (bosib tanlash + Alt+Tab Drag & Drop) -->
+        <div class="bulk-box" id="drop">
+          <div style="font-size:24px;margin-bottom:4px">🗂️</div>
+          <b>+ Ommaviy yuklash (Bulk upload)</b><br>
+          <span class="muted">Rasm va videolarni papkadan sudrab tashlang yoki bosib tanlang</span>
+          <input type="file" id="files" multiple accept="image/*,video/*" hidden>
+        </div>
+
+        <div style="text-align:center;margin-top:18px" id="clearWrap" hidden>
+          <button type="button" class="btn-clear-outline" id="clear">HAMMASINI TOZALASH</button>
+        </div>
+
+        <div style="margin-top:18px">
+          <button class="btn-save-yellow" id="go" disabled>YUKLASH VA TAYYORLASH</button>
+          <p class="muted" id="goHint" style="text-align:center;margin:8px 0 0"></p>
+        </div>
+
+        <div id="progress" hidden style="margin-top:16px">
+          <div class="bar"><i id="barTotal"></i></div>
+          <div class="steps" id="steps"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3-KO'RINISH: ALBOM ICHKI SAHIFASI (Stories AR uslubi: View + Edit) -->
+    <div id="detailView" hidden>
+      <div class="back-bar">
+        <button class="btn-back" id="backToGrid">← Mening AR albomlarim</button>
+      </div>
+
+      <div class="detail-layout">
+        <!-- CHAP USTUN -->
+        <div class="detail-card">
+          <div class="step-tabs">
+            <div class="step-tab active" id="stepTab1">1-qadam</div>
+            <div class="step-tab active" id="stepTab2">2-qadam</div>
+          </div>
+
+          <h2 class="detail-heading" id="detailHeading">AR-rasmlar tayyor</h2>
+
+          <div id="editNameWrap" hidden style="margin-bottom:20px">
+            <label for="editAlbumNameInput">AR-albom nomi</label>
+            <input type="text" id="editAlbumNameInput" class="pill-input" maxlength="120">
+          </div>
+
+          <div id="detailMediaList">Yuklanmoqda…</div>
+
+          <!-- Edit rejimida: Pastdan yangi rasm + video qo'shish -->
+          <div id="editAddArea" hidden style="margin-top:24px;padding-top:18px;border-top:1px solid var(--line)">
+            <div class="pair-num">Yangi rasm va video qo'shish</div>
+            <div class="pair-boxes">
+              <div class="add-slot-box" id="newSlotImgBox">
+                <span style="font-size:22px">📷</span>
+                <span class="slot-label">+ Rasm qo'shish</span>
+              </div>
+              <div class="add-slot-box" id="newSlotVidBox">
+                <span style="font-size:22px">🎬</span>
+                <span class="slot-label">+ Video qo'shish</span>
+              </div>
+            </div>
+
+            <div style="text-align:center;margin:14px 0;font-size:12px;color:var(--muted);font-weight:700">YOKI</div>
+
+            <div class="bulk-box" id="editBulkBox">
+              <b>+ Ommaviy yuklash (Bulk upload)</b><br>
+              <span class="muted">Bir nechta rasm va videolarni sudrab tashlang yoki tanlang (masalan: <code>03.jpg</code> + <code>03.mp4</code>)</span>
+            </div>
+
+            <div id="editSaveStatus" class="muted" style="margin-top:14px;text-align:center"></div>
+          </div>
+        </div>
+
+        <!-- O'NG USTUN -->
+        <div>
+          <div class="detail-card">
+            <div class="info-row" id="infoRowName"><span>Nomi:</span> <b id="detName">—</b></div>
+            <div class="info-row"><span>ID raqami:</span> <b id="detSlug">—</b></div>
+            <div class="info-row"><span>Yuklangan:</span> <b id="detCount">0 ta rasm</b></div>
+            <div class="info-row"><span>Holati:</span> <span class="badge-status badge-ready" id="detStatus">TAYYOR</span></div>
+
+            <button class="btn-outline-pill" id="enterEditBtn">✎ TAHRIRLASH</button>
+            <button class="btn-save-yellow" id="saveEditBtn" hidden>O'ZGARISHLARNI SAQLASH</button>
+            <button class="btn-outline-pill" id="cancelEditBtn" hidden style="border-color:var(--line);color:var(--muted)">Bekor qilish</button>
+          </div>
+
+          <div class="detail-card" id="rightLinkCard">
+            <b style="font-size:15px">AR sahifa havolasi</b>
+            <p class="muted" style="margin:6px 0 0">1. QR-kodni skanerlang yoki havolani oching<br>2. Kamerani albomdagi rasmga qarating</p>
+            <div class="link-copy-bar">
+              <span id="detUrlText">https://…</span>
+              <button class="btn-copy" id="detCopyBtn">Nusxalash</button>
+            </div>
+            <a class="btn-outline-pill" id="detOpenLink" href="#" target="_blank" rel="noopener">SAHIFANI OCHISH</a>
+          </div>
+
+          <div class="detail-card qr-big-wrap" id="rightQrCard">
+            <img id="detQrImg" alt="QR">
+            <div class="row" style="justify-content:center;margin-top:12px">
+              <button class="btn-sm" id="detQrSvg">QR (SVG)</button>
+              <button class="btn-sm" id="detQrPng">QR (PNG)</button>
+            </div>
+          </div>
+
+          <button class="btn-del" id="detDeleteAlbumBtn" style="width:100%;padding:12px 16px;font-size:12px;text-transform:uppercase;letter-spacing:0.4px">
+            🗑 Albomni o'chirish
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Yashirin fayl tanlagichlar -->
+<input type="file" id="createSingleImgInput" accept="image/*" hidden>
+<input type="file" id="createSingleVidInput" accept="video/*" hidden>
+<input type="file" id="replaceVideoInput" accept="video/*" hidden>
+<input type="file" id="replaceImageInput" accept="image/*" hidden>
+<input type="file" id="newSingleImgInput" accept="image/*" hidden>
+<input type="file" id="newSingleVidInput" accept="video/*" hidden>
+<input type="file" id="editBulkInput" multiple accept="image/*,video/*" hidden>
+
+<script type="module" src="/static/vendor/mindar/mindar-image.prod.js"></script>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const IMG_RE = /\.(jpe?g|png|webp)$/i, VID_RE = /\.(mp4|mov|m4v|webm)$/i;
+const MAX_SIDE = 1024;
+
+let token = "";
+try { token = sessionStorage.getItem("tok") || ""; } catch (_) {}
+const saveToken = (t) => { token = t; try { t ? sessionStorage.setItem("tok", t) : sessionStorage.removeItem("tok"); } catch (_) {} };
+
+// ---------- API ----------
+async function api(path, opts = {}) {
+  const r = await fetch(path, { ...opts, headers: { ...(opts.headers || {}), Authorization: "Bearer " + token } });
+  if (r.status === 401) { showLogin(); throw new Error("Seans tugadi, qayta kiring"); }
+  if (!r.ok) {
+    let msg = r.statusText;
+    try { msg = (await r.json()).detail || msg; } catch (_) {}
+    throw new Error(msg);
+  }
+  return r;
+}
+function xhrUpload(path, formData, onProgress, method = "POST") {
+  return new Promise((resolve, reject) => {
+    const x = new XMLHttpRequest();
+    x.open(method, path);
+    x.setRequestHeader("Authorization", "Bearer " + token);
+    x.upload.onprogress = (e) => e.lengthComputable && onProgress(e.loaded / e.total);
+    x.onload = () => {
+      if (x.status >= 200 && x.status < 300) return resolve(JSON.parse(x.responseText));
+      if (x.status === 401) showLogin();
+      let m = x.statusText; try { m = JSON.parse(x.responseText).detail || m; } catch (_) {}
+      reject(new Error(m));
+    };
+    x.onerror = () => reject(new Error("Tarmoq xatosi"));
+    x.send(formData);
+  });
+}
+
+// ---------- Yordamchi: Drag & Drop bog'lash ----------
+function bindDropZone(el, onFiles) {
+  ["dragenter", "dragover"].forEach((ev) =>
+    el.addEventListener(ev, (e) => { e.preventDefault(); e.stopPropagation(); el.classList.add("over"); })
+  );
+  ["dragleave", "drop"].forEach((ev) =>
+    el.addEventListener(ev, (e) => { e.preventDefault(); e.stopPropagation(); el.classList.remove("over"); })
+  );
+  el.addEventListener("drop", (e) => {
+    const dropped = [...(e.dataTransfer?.files || [])];
+    if (dropped.length) onFiles(dropped);
+  });
+}
+
+// ---------- Sahifalar navigatsiyasi ----------
+function showLogin() { saveToken(""); $("app").hidden = true; $("login").hidden = false; $("pw").focus(); }
+function showApp() { $("login").hidden = true; $("app").hidden = false; showGridView(); loadList(); }
+
+function showGridView() {
+  $("detailView").hidden = true;
+  $("createView").hidden = true;
+  $("gridView").hidden = false;
+  $("toggleCreate").classList.remove("active");
+  currentDetailId = null;
+}
+
+function showCreateView() {
+  $("gridView").hidden = true;
+  $("detailView").hidden = true;
+  $("createView").hidden = false;
+  $("toggleCreate").classList.add("active");
+  currentDetailId = null;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  $("pname").focus();
+}
+
+$("loginForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  $("loginErr").textContent = "";
+  try {
+    const r = await fetch("/api/login", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ password: $("pw").value }) });
+    if (!r.ok) throw new Error((await r.json()).detail || "Xatolik");
+    saveToken((await r.json()).token); $("pw").value = ""; showApp();
+  } catch (err) { $("loginErr").textContent = err.message; }
+});
+$("logout").onclick = showLogin;
+
+$("backToGrid").onclick = () => { showGridView(); loadList(); };
+$("backFromCreate").onclick = () => { showGridView(); loadList(); };
+$("navHome").onclick = () => { showGridView(); loadList(); };
+$("navAlbums").onclick = () => { showGridView(); loadList(); };
+$("toggleCreate").onclick = () => showCreateView();
+
+// ---------- 1. YANGI ALBOM YARATISH (STORIES AR USLUBIDA) ----------
+let pairs = [], orphans = [];
+let createPendingImg = null, createPendingVid = null;
+const base = (n) => n.replace(/\.[^.]+$/, "").toLowerCase();
+const natural = (a, b) => a.base.localeCompare(b.base, undefined, { numeric: true });
+const mb = (n) => (n / 1048576).toFixed(1) + " MB";
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+function resetCreateSingleSlots() {
+  createPendingImg = null;
+  createPendingVid = null;
+  $("createSingleImgBox").innerHTML = `<span style="font-size:24px">📷</span><span class="slot-label">+ Rasm qo'shish</span>`;
+  $("createSingleVidBox").innerHTML = `<span style="font-size:24px">🎬</span><span class="slot-label">+ Video qo'shish</span>`;
+}
+
+function tryCommitCreateSingle() {
+  if (createPendingImg && createPendingVid) {
+    pairs.push({
+      base: base(createPendingImg.name) + "_" + Date.now(),
+      image: createPendingImg,
+      video: createPendingVid,
+      thumb: URL.createObjectURL(createPendingImg),
+      vThumb: URL.createObjectURL(createPendingVid),
+    });
+    resetCreateSingleSlots();
+    renderPairs();
+  }
+}
+
+$("createSingleImgBox").onclick = () => $("createSingleImgInput").click();
+$("createSingleVidBox").onclick = () => $("createSingleVidInput").click();
+
+$("createSingleImgInput").onchange = (e) => {
+  const f = e.target.files[0]; e.target.value = "";
+  if (!f) return;
+  createPendingImg = f;
+  $("createSingleImgBox").innerHTML = `<img src="${URL.createObjectURL(f)}" alt=""><span class="slot-label">✓ ${esc(f.name)}</span>`;
+  tryCommitCreateSingle();
+};
+$("createSingleVidInput").onchange = (e) => {
+  const f = e.target.files[0]; e.target.value = "";
+  if (!f) return;
+  createPendingVid = f;
+  $("createSingleVidBox").innerHTML = `<video src="${URL.createObjectURL(f)}" muted></video><span class="slot-label">✓ ${esc(f.name)}</span>`;
+  tryCommitCreateSingle();
+};
+
+bindDropZone($("createSingleImgBox"), (files) => {
+  const f = files.find((x) => IMG_RE.test(x.name) || x.type.startsWith("image/"));
+  if (!f) return;
+  createPendingImg = f;
+  $("createSingleImgBox").innerHTML = `<img src="${URL.createObjectURL(f)}" alt=""><span class="slot-label">✓ ${esc(f.name)}</span>`;
+  tryCommitCreateSingle();
+});
+bindDropZone($("createSingleVidBox"), (files) => {
+  const f = files.find((x) => VID_RE.test(x.name) || x.type.startsWith("video/"));
+  if (!f) return;
+  createPendingVid = f;
+  $("createSingleVidBox").innerHTML = `<video src="${URL.createObjectURL(f)}" muted></video><span class="slot-label">✓ ${esc(f.name)}</span>`;
+  tryCommitCreateSingle();
+});
+
+function addFiles(list) {
+  const imgs = new Map(), vids = new Map();
+  for (const p of pairs) { imgs.set(p.base, p.image); vids.set(p.base, p.video); }
+  for (const f of list) {
+    if (IMG_RE.test(f.name) || f.type.startsWith("image/")) imgs.set(base(f.name), f);
+    else if (VID_RE.test(f.name) || f.type.startsWith("video/")) vids.set(base(f.name), f);
+  }
+  pairs.forEach((p) => { URL.revokeObjectURL(p.thumb); if (p.vThumb) URL.revokeObjectURL(p.vThumb); });
+  pairs = []; orphans = [];
+  for (const [b, image] of imgs) {
+    if (vids.has(b)) {
+      const video = vids.get(b);
+      pairs.push({ base: b, image, video, thumb: URL.createObjectURL(image), vThumb: URL.createObjectURL(video) });
+    } else orphans.push(`${image.name} (video yo'q)`);
+  }
+  for (const [b, v] of vids) if (!imgs.has(b)) orphans.push(`${v.name} (rasm yo'q)`);
+  pairs.sort(natural);
+  renderPairs();
+}
+
+function renderPairs() {
+  $("clearWrap").hidden = !pairs.length && !orphans.length;
+  $("createPairsList").innerHTML = pairs.map((p, i) => `
+    <div class="pair-block">
+      <div class="pair-num">
+        <span>${i + 1}</span>
+        <button type="button" class="btn-del" data-rm="${i}" style="padding:2px 8px">Olib tashlash</button>
+      </div>
+      <div class="pair-boxes">
+        <div class="media-box">
+          <img src="${p.thumb}" alt="">
+          <div class="media-badge-name">${esc(p.image.name)}</div>
+        </div>
+        <div class="media-box">
+          <video src="${p.vThumb}" muted loop playsinline preload="metadata"
+                 onmouseenter="this.play().catch(()=>{})" onmouseleave="this.pause()"></video>
+          <div class="media-badge-name">${esc(p.video.name)} (${mb(p.video.size)})</div>
+        </div>
+      </div>
+    </div>
+  `).join("");
+
+  $("pairNote").innerHTML = (orphans.length ? `<span class="bad">Juftsiz fayllar: ${orphans.map(esc).join(", ")}</span><br>` : "") +
+    (pairs.length ? `<b>${pairs.length} ta juftlik tayyor</b>` : "");
+  updateGo();
+}
+
+function updateGo() {
+  const ok = pairs.length > 0 && $("pname").value.trim() && !busy;
+  $("go").disabled = !ok;
+  $("goHint").textContent = !pairs.length ? "Avval rasm va videolarni qo'shing" : !$("pname").value.trim() ? "Albom nomini kiriting" : "";
+}
+$("createPairsList").addEventListener("click", (e) => {
+  const i = e.target.dataset.rm; if (i === undefined) return;
+  URL.revokeObjectURL(pairs[i].thumb);
+  if (pairs[i].vThumb) URL.revokeObjectURL(pairs[i].vThumb);
+  pairs.splice(+i, 1); renderPairs();
+});
+$("pname").addEventListener("input", updateGo);
+$("clear").onclick = () => {
+  pairs.forEach((p) => { URL.revokeObjectURL(p.thumb); if (p.vThumb) URL.revokeObjectURL(p.vThumb); });
+  pairs = []; orphans = []; resetCreateSingleSlots(); renderPairs();
+};
+
+const drop = $("drop");
+drop.onclick = () => $("files").click();
+$("files").onchange = (e) => { addFiles([...e.target.files]); e.target.value = ""; };
+bindDropZone(drop, addFiles);
+
+// ---------- Kompilyatsiya + yuklash ----------
+let busy = false;
+function stepUI() {
+  const el = $("steps"); el.innerHTML = "";
+  return (text) => { const d = document.createElement("div"); d.textContent = text; el.appendChild(d); el.lastChild.scrollIntoView?.({ block: "nearest" }); return (t) => (d.textContent = t); };
+}
+const setBar = (f) => ($("barTotal").style.width = Math.round(f * 100) + "%");
+
+function loadScaled(fileOrUrl) {
+  return new Promise((resolve, reject) => {
+    const isFile = fileOrUrl instanceof Blob;
+    const url = isFile ? URL.createObjectURL(fileOrUrl) : fileOrUrl;
+    const im = new Image();
+    if (!isFile) im.crossOrigin = "anonymous";
+    im.onload = () => {
+      const s = Math.min(1, MAX_SIDE / Math.max(im.naturalWidth, im.naturalHeight));
+      const w = Math.round(im.naturalWidth * s), h = Math.round(im.naturalHeight * s);
+      const c = document.createElement("canvas"); c.width = w; c.height = h;
+      c.getContext("2d").drawImage(im, 0, 0, w, h);
+      if (isFile) URL.revokeObjectURL(url);
+      c.toBlob((blob) => {
+        const out = new Image(), u2 = URL.createObjectURL(blob);
+        out.onload = () => resolve({ img: out, blob, aspect: h / w });
+        out.onerror = reject; out.src = u2;
+      }, "image/png");
+    };
+    im.onerror = () => reject(new Error("Rasmni o'qib bo'lmadi"));
+    im.src = url;
+  });
+}
+
+$("go").onclick = async () => {
+  if (busy) return;
+  busy = true; updateGo();
+  $("progress").hidden = false; setBar(0);
+  const add = stepUI();
+  let projectId = null;
+  try {
+    if (!window.MINDAR || !window.MINDAR.IMAGE) throw new Error("MindAR kompilyatori yuklanmadi — sahifani yangilang");
+    const n = pairs.length;
+    const albumName = $("pname").value.trim();
+
+    let s = add("1/4  Loyiha yaratilmoqda…");
+    const proj = await (await api("/api/projects", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name: albumName }) })).json();
+    projectId = proj.id; s("1/4  Loyiha yaratildi ✓"); setBar(0.03);
+
+    s = add(`2/4  Rasmlar tayyorlanmoqda (0/${n})…`);
+    const loaded = [];
+    for (let i = 0; i < n; i++) { loaded.push(await loadScaled(pairs[i].image)); s(`2/4  Rasmlar tayyorlanmoqda (${i + 1}/${n})…`); }
+    s("2/4  Rasmlar tayyor ✓");
+
+    s = add("3/4  Rasmlar tahlil qilinmoqda (targets.mind)…");
+    const compiler = new window.MINDAR.IMAGE.Compiler();
+    await compiler.compileImageTargets(loaded.map((x) => x.img), (p) => { s(`3/4  Rasmlar tahlil qilinmoqda: ${Math.round(p)}%`); setBar(0.05 + 0.35 * (p / 100)); });
+    const buf = await compiler.exportData();
+    s("3/4  Tahlil tugadi ✓"); setBar(0.4);
+
+    s = add("3/4  targets.mind va asl rasmlar saqlanmoqda…");
+    const fd = new FormData();
+    fd.append("mind", new Blob([buf], { type: "application/octet-stream" }), "targets.mind");
+    fd.append("aspects", JSON.stringify(loaded.map((x) => x.aspect)));
+    fd.append("labels", JSON.stringify(pairs.map((p) => p.image.name)));
+    await xhrUpload(`/api/projects/${projectId}/targets`, fd, () => {});
+    for (let i = 0; i < n; i++) {
+      const imgFd = new FormData();
+      imgFd.append("image", loaded[i].blob, pairs[i].image.name);
+      await xhrUpload(`/api/projects/${projectId}/images/${i}`, imgFd, () => {});
+    }
+    s("3/4  targets.mind va rasmlar yuklandi ✓"); setBar(0.5);
+
+    s = add(`4/4  Videolar yuklanmoqda va siqilmoqda (0/${n})…`);
+    let inTotal = 0, outTotal = 0;
+    for (let i = 0; i < n; i++) {
+      const f = new FormData(); f.append("video", pairs[i].video);
+      const res = await xhrUpload(`/api/projects/${projectId}/videos/${i}`, f, (fr) => {
+        s(`4/4  Video ${i + 1}/${n}: ${fr < 1 ? "yuklanmoqda " + Math.round(fr * 100) + "%" : "siqilmoqda…"}`);
+      });
+      inTotal += res.bytes_in; outTotal += res.bytes_out;
+      setBar(0.5 + 0.5 * ((i + 1) / n));
+    }
+    s(`4/4  Videolar tayyor ✓  (${mb(inTotal)} → ${mb(outTotal)})`);
+    setBar(1);
+
+    pairs.forEach((p) => { URL.revokeObjectURL(p.thumb); if (p.vThumb) URL.revokeObjectURL(p.vThumb); });
+    pairs = []; orphans = []; $("pname").value = ""; resetCreateSingleSlots(); renderPairs();
+    $("progress").hidden = true;
+
+    // Stories AR dagidek to'g'ridan-to'g'ri 2-qadam (tayyor albom + QR-kod) sahifasiga o'tish
+    allProjects = await (await api("/api/projects")).json();
+    const createdProj = allProjects.find((x) => x.id === projectId);
+    if (createdProj) openAlbumPage(createdProj);
+    else { showGridView(); renderCards(); }
+  } catch (err) {
+    add("❌ Xatolik: " + err.message);
+    if (projectId) { try { await api(`/api/projects/${projectId}`, { method: "DELETE" }); add("Chala qolgan loyiha o'chirildi."); } catch (_) {} }
+  } finally { busy = false; updateGo(); }
+};
+
+// ---------- 2. BARCHA ALBOMLAR RO'YXATI ----------
+let allProjects = [];
+let currentFilter = "all";
+
+async function blobUrl(path) { return URL.createObjectURL(await (await api(path)).blob()); }
+async function download(path, name) {
+  const a = document.createElement("a"); a.href = await blobUrl(path); a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+
+async function loadList() {
+  try {
+    allProjects = await (await api("/api/projects")).json();
+    renderCards();
+  } catch (e) {
+    $("list").innerHTML = `<p class="bad">Xatolik: ${esc(e.message)}</p>`;
+  }
+}
+
+function renderCards() {
+  const q = $("searchInput").value.trim().toLowerCase();
+  const filtered = allProjects.filter((p) => {
+    const matchText = !q || p.name.toLowerCase().includes(q) || String(p.slug || p.id).toLowerCase().includes(q);
+    const matchStatus = currentFilter === "all" || (currentFilter === "ready" && p.ready) || (currentFilter === "wait" && !p.ready);
+    return matchText && matchStatus;
+  });
+
+  const box = $("list");
+  box.innerHTML = "";
+  $("emptyMsg").hidden = filtered.length > 0;
+
+  for (const p of filtered) {
+    const card = document.createElement("div");
+    card.className = "album-card";
+    card.innerHTML = `
+      <div class="card-banner" data-open="1">
+        <div class="card-meta">
+          <div class="card-id">№ ${esc(p.slug || p.id)}</div>
+          <div class="card-title" title="${esc(p.name)}">${esc(p.name)}</div>
+          <span class="badge-status ${p.ready ? "badge-ready" : "badge-wait"}">
+            ${p.ready ? "TAYYOR" : `TAYYOR EMAS (${p.videos_ready}/${p.targets})`}
+          </span>
+        </div>
+        <div class="card-count">
+          <b>${p.targets}</b>
+          <span>rasm</span>
+        </div>
+      </div>
+
+      <div class="card-body" data-open="1">
+        <img class="card-qr" alt="QR">
+        <div class="card-link-box">
+          <a class="card-link" href="${esc(p.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(p.url)}</a>
+          <button class="btn-copy" data-a="copy">Havolani nusxalash</button>
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <div class="act-group">
+          <button class="btn-sm" data-a="svg">QR (SVG)</button>
+          <button class="btn-sm" data-a="png">QR (PNG)</button>
+        </div>
+      </div>
+    `;
+
+    card.querySelectorAll('[data-open="1"]').forEach((el) => {
+      el.onclick = () => openAlbumPage(p);
+    });
+
+    blobUrl(`/api/projects/${p.id}/qr.svg`).then((u) => (card.querySelector(".card-qr").src = u)).catch(() => {});
+    card.querySelector('[data-a="svg"]').onclick = (e) => { e.stopPropagation(); download(`/api/projects/${p.id}/qr.svg`, `${p.slug || p.id}.svg`); };
+    card.querySelector('[data-a="png"]').onclick = (e) => { e.stopPropagation(); download(`/api/projects/${p.id}/qr.png`, `${p.slug || p.id}.png`); };
+    card.querySelector('[data-a="copy"]').onclick = (e) => {
+      e.stopPropagation();
+      navigator.clipboard?.writeText(p.url);
+      const btn = e.target; btn.textContent = "Nusxalandi ✓";
+      setTimeout(() => (btn.textContent = "Havolani nusxalash"), 1500);
+    };
+    box.appendChild(card);
+  }
+}
+
+// ---------- 3. ALBOM ICHKI SAHIFASI (Stories AR uslubi: View + Edit) ----------
+let currentDetailId = null;
+let currentProjSummary = null;
+let isEditMode = false;
+let draftItems = [];
+let pendingSingleImg = null;
+let pendingSingleVid = null;
+let targetSlotIdx = null;
+
+async function openAlbumPage(projSummary) {
+  currentDetailId = projSummary.id;
+  currentProjSummary = projSummary;
+  isEditMode = false;
+  $("createView").hidden = true;
+  $("gridView").hidden = true;
+  $("detailView").hidden = false;
+  $("toggleCreate").classList.remove("active");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+
+  $("detUrlText").textContent = projSummary.url;
+  $("detOpenLink").href = projSummary.url;
+  $("detCopyBtn").onclick = () => {
+    navigator.clipboard?.writeText(projSummary.url);
+    $("detCopyBtn").textContent = "Nusxalandi ✓";
+    setTimeout(() => ($("detCopyBtn").textContent = "Nusxalash"), 1500);
+  };
+  blobUrl(`/api/projects/${projSummary.id}/qr.svg`).then((u) => ($("detQrImg").src = u)).catch(() => {});
+  $("detQrSvg").onclick = () => download(`/api/projects/${projSummary.id}/qr.svg`, `${projSummary.slug}.svg`);
+  $("detQrPng").onclick = () => download(`/api/projects/${projSummary.id}/qr.png`, `${projSummary.slug}.png`);
+  $("detDeleteAlbumBtn").onclick = async () => {
+    if (!confirm(`"${projSummary.name}" albomi va uning barcha videolari butunlay o'chiriladi. Davom etasizmi?`)) return;
+    await api(`/api/projects/${projSummary.id}`, { method: "DELETE" });
+    showGridView();
+    loadList();
+  };
+
+  await reloadDetailFromServer();
+}
+
+async function reloadDetailFromServer() {
+  $("detailMediaList").innerHTML = '<p class="muted" style="text-align:center">Yuklanmoqda…</p>';
+  try {
+    const detail = await (await api(`/api/projects/${currentDetailId}`)).json();
+    currentProjSummary.name = detail.name;
+    currentProjSummary.targets = detail.targets.length;
+    draftItems = detail.targets.map((t) => ({
+      index: t.index,
+      label: t.label,
+      aspect: t.aspect,
+      image_url: t.image_url,
+      video_url: t.video_url,
+      newImgFile: null,
+      newImgPreview: null,
+      newVidFile: null,
+      newVidPreview: null,
+    }));
+    resetPendingSlot();
+    applyModeUI();
+  } catch (e) {
+    $("detailMediaList").innerHTML = `<p class="bad">Xatolik: ${esc(e.message)}</p>`;
+  }
+}
+
+function resetPendingSlot() {
+  pendingSingleImg = null;
+  pendingSingleVid = null;
+  $("newSlotImgBox").innerHTML = `<span style="font-size:22px">📷</span><span class="slot-label">+ Rasm qo'shish</span>`;
+  $("newSlotVidBox").innerHTML = `<span style="font-size:22px">🎬</span><span class="slot-label">+ Video qo'shish</span>`;
+}
+
+function applyModeUI() {
+  $("detName").textContent = currentProjSummary.name;
+  $("detSlug").textContent = "№ " + currentProjSummary.slug;
+  $("detCount").textContent = `${draftItems.length} ta rasm`;
+  $("detStatus").textContent = currentProjSummary.ready ? "TAYYOR" : "TAYYOR EMAS";
+  $("detStatus").className = "badge-status " + (currentProjSummary.ready ? "badge-ready" : "badge-wait");
+
+  if (isEditMode) {
+    $("stepTab2").classList.remove("active");
+    $("detailHeading").textContent = "1-qadam: Rasm + Video tahrirlash";
+    $("editNameWrap").hidden = false;
+    $("editAlbumNameInput").value = currentProjSummary.name;
+    $("editAddArea").hidden = false;
+    $("editSaveStatus").textContent = "";
+
+    $("infoRowName").hidden = true;
+    $("enterEditBtn").hidden = true;
+    $("saveEditBtn").hidden = false;
+    $("cancelEditBtn").hidden = false;
+    $("rightLinkCard").hidden = true;
+    $("rightQrCard").hidden = true;
+    $("detDeleteAlbumBtn").hidden = true;
+  } else {
+    $("stepTab2").classList.add("active");
+    $("detailHeading").textContent = "AR-rasmlar tayyor";
+    $("editNameWrap").hidden = true;
+    $("editAddArea").hidden = true;
+
+    $("infoRowName").hidden = false;
+    $("enterEditBtn").hidden = false;
+    $("saveEditBtn").hidden = true;
+    $("cancelEditBtn").hidden = true;
+    $("rightLinkCard").hidden = false;
+    $("rightQrCard").hidden = false;
+    $("detDeleteAlbumBtn").hidden = false;
+  }
+  renderDetailPairs();
+}
+
+function renderDetailPairs() {
+  if (!draftItems.length) {
+    $("detailMediaList").innerHTML = '<p class="muted" style="text-align:center">Hozircha rasm va video yo\'q.</p>';
+    return;
+  }
+  $("detailMediaList").innerHTML = draftItems.map((item, i) => {
+    const imgSrc = item.newImgPreview || item.image_url;
+    const vidSrc = item.newVidPreview || item.video_url;
+    const vidLabel = item.newVidFile ? item.newVidFile.name : item.label.replace(/\.[^.]+$/, ".mp4");
+
+    return `
+      <div class="pair-block">
+        <div class="pair-num">
+          <span>${i + 1}</span>
+          ${isEditMode && draftItems.length > 1 ? `<button class="btn-del" data-del-pair="${i}" style="padding:2px 8px">Juftlikni o'chirish</button>` : ""}
+        </div>
+
+        <div class="pair-boxes">
+          <div class="media-box">
+            ${imgSrc
+              ? `<img src="${esc(imgSrc)}" alt="${esc(item.label)}">`
+              : `<span class="muted" style="padding:14px;text-align:center">Eski rasm (${esc(item.label)})<br>Ko'rish uchun almashtiring</span>`}
+            ${isEditMode ? `<div class="media-badge-name">${esc(item.label)}</div>` : ""}
+            ${isEditMode ? `
+              <div class="media-edit-overlay">
+                <button class="icon-btn" data-edit-img="${i}" title="Rasmni almashtirish">🖼 Almashtirish</button>
+              </div>` : ""}
+          </div>
+
+          <div class="media-box video-hover-box">
+            ${vidSrc
+              ? `<video src="${esc(vidSrc)}" muted loop playsinline preload="metadata" class="hover-vid"></video>
+                 ${!isEditMode ? `<span class="hover-hint">▶ Sichqonchani olib keling</span>` : ""}`
+              : `<span class="muted">Video yo'q</span>`}
+            ${isEditMode ? `<div class="media-badge-name">${esc(vidLabel)}</div>` : ""}
+            ${isEditMode ? `
+              <div class="media-edit-overlay">
+                <button class="icon-btn" data-edit-vid="${i}" title="Videoni almashtirish">🎬 Almashtirish</button>
+              </div>` : ""}
+          </div>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  document.querySelectorAll(".video-hover-box").forEach((box) => {
+    const vid = box.querySelector("video.hover-vid");
+    if (!vid) return;
+    box.onmouseenter = () => { vid.play().catch(() => {}); };
+    box.onmouseleave = () => { vid.pause(); };
+    box.onclick = () => {
+      if (vid.paused) { vid.muted = false; vid.play().catch(() => {}); }
+      else { vid.pause(); }
+    };
+  });
+}
+
+$("enterEditBtn").onclick = () => { isEditMode = true; applyModeUI(); };
+$("cancelEditBtn").onclick = async () => { isEditMode = false; await reloadDetailFromServer(); };
+
+$("detailMediaList").addEventListener("click", (e) => {
+  const imgIdx = e.target.dataset.editImg;
+  if (imgIdx !== undefined) { targetSlotIdx = Number(imgIdx); $("replaceImageInput").click(); return; }
+  const vidIdx = e.target.dataset.editVid;
+  if (vidIdx !== undefined) { targetSlotIdx = Number(vidIdx); $("replaceVideoInput").click(); return; }
+  const delIdx = e.target.dataset.delPair;
+  if (delIdx !== undefined) { draftItems.splice(Number(delIdx), 1); applyModeUI(); }
+});
+
+$("replaceImageInput").onchange = (e) => {
+  const file = e.target.files[0]; e.target.value = "";
+  if (!file || targetSlotIdx === null) return;
+  const item = draftItems[targetSlotIdx];
+  if (item.newImgPreview) URL.revokeObjectURL(item.newImgPreview);
+  item.newImgFile = file;
+  item.newImgPreview = URL.createObjectURL(file);
+  item.label = file.name;
+  renderDetailPairs();
+};
+
+$("replaceVideoInput").onchange = (e) => {
+  const file = e.target.files[0]; e.target.value = "";
+  if (!file || targetSlotIdx === null) return;
+  const item = draftItems[targetSlotIdx];
+  if (item.newVidPreview) URL.revokeObjectURL(item.newVidPreview);
+  item.newVidFile = file;
+  item.newVidPreview = URL.createObjectURL(file);
+  renderDetailPairs();
+};
+
+$("newSlotImgBox").onclick = () => $("newSingleImgInput").click();
+$("newSlotVidBox").onclick = () => $("newSingleVidInput").click();
+
+function tryCommitPendingSinglePair() {
+  if (pendingSingleImg && pendingSingleVid) {
+    draftItems.push({
+      index: draftItems.length,
+      label: pendingSingleImg.name,
+      aspect: 1,
+      image_url: null,
+      video_url: null,
+      newImgFile: pendingSingleImg,
+      newImgPreview: URL.createObjectURL(pendingSingleImg),
+      newVidFile: pendingSingleVid,
+      newVidPreview: URL.createObjectURL(pendingSingleVid),
+    });
+    resetPendingSlot();
+    applyModeUI();
+  }
+}
+
+$("newSingleImgInput").onchange = (e) => {
+  const f = e.target.files[0]; e.target.value = "";
+  if (!f) return;
+  pendingSingleImg = f;
+  $("newSlotImgBox").innerHTML = `<img src="${URL.createObjectURL(f)}" alt=""><span class="slot-label">✓ ${esc(f.name)}</span>`;
+  tryCommitPendingSinglePair();
+};
+
+$("newSingleVidInput").onchange = (e) => {
+  const f = e.target.files[0]; e.target.value = "";
+  if (!f) return;
+  pendingSingleVid = f;
+  $("newSlotVidBox").innerHTML = `<video src="${URL.createObjectURL(f)}" muted></video><span class="slot-label">✓ ${esc(f.name)}</span>`;
+  tryCommitPendingSinglePair();
+};
+
+bindDropZone($("newSlotImgBox"), (files) => {
+  const img = files.find((f) => IMG_RE.test(f.name) || f.type.startsWith("image/"));
+  if (!img) return;
+  pendingSingleImg = img;
+  $("newSlotImgBox").innerHTML = `<img src="${URL.createObjectURL(img)}" alt=""><span class="slot-label">✓ ${esc(img.name)}</span>`;
+  tryCommitPendingSinglePair();
+});
+bindDropZone($("newSlotVidBox"), (files) => {
+  const vid = files.find((f) => VID_RE.test(f.name) || f.type.startsWith("video/"));
+  if (!vid) return;
+  pendingSingleVid = vid;
+  $("newSlotVidBox").innerHTML = `<video src="${URL.createObjectURL(vid)}" muted></video><span class="slot-label">✓ ${esc(vid.name)}</span>`;
+  tryCommitPendingSinglePair();
+});
+
+function handleEditBulkFiles(files) {
+  const imgs = new Map(), vids = new Map();
+  for (const f of files) {
+    if (IMG_RE.test(f.name) || f.type.startsWith("image/")) imgs.set(base(f.name), f);
+    else if (VID_RE.test(f.name) || f.type.startsWith("video/")) vids.set(base(f.name), f);
+  }
+  const matched = [];
+  for (const [b, imgF] of imgs) {
+    if (vids.has(b)) matched.push({ b, imgF, vidF: vids.get(b) });
+  }
+  matched.sort((a, b) => a.b.localeCompare(b.b, undefined, { numeric: true }));
+  if (!matched.length) {
+    alert("Mos keluvchi rasm+video juftliklari topilmadi (masalan: 03.jpg va 03.mp4).");
+    return;
+  }
+  for (const m of matched) {
+    draftItems.push({
+      index: draftItems.length,
+      label: m.imgF.name,
+      aspect: 1,
+      image_url: null,
+      video_url: null,
+      newImgFile: m.imgF,
+      newImgPreview: URL.createObjectURL(m.imgF),
+      newVidFile: m.vidF,
+      newVidPreview: URL.createObjectURL(m.vidF),
+    });
+  }
+  applyModeUI();
+}
+
+$("editBulkBox").onclick = () => $("editBulkInput").click();
+$("editBulkInput").onchange = (e) => {
+  const files = [...e.target.files]; e.target.value = "";
+  handleEditBulkFiles(files);
+};
+bindDropZone($("editBulkBox"), handleEditBulkFiles);
+
+function askFileManually(num, labelName) {
+  return new Promise((resolve, reject) => {
+    const overlay = document.createElement("div");
+    overlay.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px";
+    overlay.innerHTML = `
+      <div style="background:#fff;border-radius:20px;max-width:420px;width:100%;padding:24px;box-shadow:0 20px 50px rgba(0,0,0,0.3);text-align:center">
+        <h3 style="margin:0 0 10px;font-size:18px">${num}-rasmni ko'rsating</h3>
+        <p style="margin:0 0 18px;color:#52525b;font-size:13px;line-height:1.5">
+          Bu eski albomdagi <b>${esc(labelName)}</b> rasmi serverda saqlanmagan.<br>
+          AR skaner barcha rasmlarni tanishi uchun kompyuteringizdan shu rasmni tanlang:
+        </p>
+        <input type="file" id="modalPickFile" accept="image/*" style="display:none">
+        <div style="display:flex;gap:10px;justify-content:center">
+          <button type="button" id="modalCancelBtn" class="ghost">Bekor qilish</button>
+          <button type="button" id="modalChooseBtn" class="primary">📂 Rasmni tanlash</button>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(overlay);
+    const inp = overlay.querySelector("#modalPickFile");
+    overlay.querySelector("#modalChooseBtn").onclick = () => inp.click();
+    overlay.querySelector("#modalCancelBtn").onclick = () => { overlay.remove(); reject(new Error("Bekor qilindi")); };
+    inp.onchange = () => {
+      const f = inp.files[0]; overlay.remove();
+      if (f) resolve(f); else reject(new Error("Fayl tanlanmadi"));
+    };
+  });
+}
+
+$("saveEditBtn").onclick = async () => {
+  const newName = $("editAlbumNameInput").value.trim();
+  if (!newName) { alert("Albom nomini kiriting"); return; }
+  if (!draftItems.length) { alert("Kamida 1 ta rasm+video juftligi bo'lishi kerak"); return; }
+
+  const saveBtn = $("saveEditBtn");
+  const origBtnText = saveBtn.textContent;
+  saveBtn.disabled = true;
+  $("cancelEditBtn").disabled = true;
+
+  const setProgressText = (txt) => {
+    saveBtn.textContent = txt;
+    $("editSaveStatus").textContent = txt;
+  };
+
+  try {
+    if (newName !== currentProjSummary.name) {
+      setProgressText("Nom yangilanmoqda…");
+      await api(`/api/projects/${currentDetailId}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: newName }),
+      });
+    }
+
+    const anyImageChanged = draftItems.some((it, i) => it.newImgFile || it.index !== i);
+    if (anyImageChanged) {
+      if (!window.MINDAR || !window.MINDAR.IMAGE) throw new Error("MindAR kompilyatori yuklanmadi — sahifani yangilang");
+
+      const compiledList = [];
+      for (let i = 0; i < draftItems.length; i++) {
+        const it = draftItems[i];
+        if (it.newImgFile) {
+          setProgressText(`Rasm #${i + 1} tayyorlanmoqda…`);
+          const sc = await loadScaled(it.newImgFile);
+          compiledList.push({ idx: i, oldIdx: it.index, img: sc.img, aspect: sc.aspect, label: it.newImgFile.name, saveBlob: sc.blob });
+        } else if (it.image_url) {
+          setProgressText(`Rasm #${i + 1} o'qilmoqda…`);
+          const sc = await loadScaled(it.image_url);
+          compiledList.push({ idx: i, oldIdx: it.index, img: sc.img, aspect: sc.aspect, label: it.label, saveBlob: null });
+        } else {
+          setProgressText(`${i + 1}-rasmni tanlash kutilmoqda…`);
+          const extra = await askFileManually(i + 1, it.label);
+          const sc = await loadScaled(extra);
+          compiledList.push({ idx: i, oldIdx: it.index, img: sc.img, aspect: sc.aspect, label: extra.name, saveBlob: sc.blob });
+        }
+      }
+
+      const compiler = new window.MINDAR.IMAGE.Compiler();
+      await compiler.compileImageTargets(compiledList.map((x) => x.img), (p) => {
+        setProgressText(`Tahlil qilinmoqda: ${Math.round(p)}%`);
+      });
+      const buf = await compiler.exportData();
+
+      setProgressText("targets.mind yuklanmoqda…");
+      const mindFd = new FormData();
+      mindFd.append("mind", new Blob([buf], { type: "application/octet-stream" }), "targets.mind");
+      mindFd.append("aspects", JSON.stringify(compiledList.map((x) => x.aspect)));
+      mindFd.append("labels", JSON.stringify(compiledList.map((x) => x.label)));
+      mindFd.append("old_indices", JSON.stringify(compiledList.map((x) => x.oldIdx)));
+      await xhrUpload(`/api/projects/${currentDetailId}/mind`, mindFd, () => {}, "PUT");
+
+      for (const cItem of compiledList) {
+        if (cItem.saveBlob) {
+          const imgFd = new FormData();
+          imgFd.append("image", cItem.saveBlob, cItem.label);
+          await xhrUpload(`/api/projects/${currentDetailId}/images/${cItem.idx}`, imgFd, () => {});
+        }
+      }
+    }
+
+    for (let i = 0; i < draftItems.length; i++) {
+      const it = draftItems[i];
+      if (it.newVidFile) {
+        const vFd = new FormData();
+        vFd.append("video", it.newVidFile);
+        await xhrUpload(`/api/projects/${currentDetailId}/videos/${i}`, vFd, (fr) => {
+          setProgressText(fr < 1
+            ? `Video #${i + 1}: ${Math.round(fr * 100)}%`
+            : `Video #${i + 1}: FFmpeg siqmoqda…`);
+        });
+      }
+    }
+
+    setProgressText("Saqlandi ✓");
+    isEditMode = false;
+    await reloadDetailFromServer();
+  } catch (err) {
+    if (err.message !== "Bekor qilindi") alert("Xatolik: " + err.message);
+    $("editSaveStatus").textContent = err.message;
+  } finally {
+    saveBtn.disabled = false;
+    saveBtn.textContent = origBtnText;
+    $("cancelEditBtn").disabled = false;
+  }
+};
+
+$("searchInput").addEventListener("input", renderCards);
+document.querySelectorAll(".pill[data-filter]").forEach((btn) => {
+  btn.onclick = () => {
+    document.querySelectorAll(".pill[data-filter]").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentFilter = btn.dataset.filter;
+    renderCards();
+  };
+});
+
+if (token) { api("/api/projects").then(showApp).catch(showLogin); } else showLogin();
+</script>
+</body>
+</html>

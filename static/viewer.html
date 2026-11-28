@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b0c10">
+<title>M_Visuals AR · Rasmni jonlantirish</title>
+<style>
+  :root {
+    --bg: #0b0c10;
+    --fg: #ffffff;
+    --muted: #a1a1aa;
+    --accent: #f5b400;
+    --circle-bg: rgba(45, 45, 50, 0.72);
+    --pill-bg: rgba(70, 70, 75, 0.68);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    height: 100%;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    overflow: hidden;
+  }
+
+  /* 1. KIRISH EKRANI */
+  #intro {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: radial-gradient(circle at 50% 25%, rgba(245, 180, 0, 0.14), transparent 60%), #0b0c10;
+    transition: opacity 0.35s ease;
+  }
+  #intro.hide { opacity: 0; pointer-events: none; }
+  .intro-card {
+    width: 100%;
+    max-width: 370px;
+    background: rgba(24, 24, 28, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-radius: 26px;
+    padding: 30px 24px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+  }
+  .brand-tag {
+    display: inline-block;
+    background: rgba(245, 180, 0, 0.14);
+    border: 1px solid rgba(245, 180, 0, 0.35);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+    letter-spacing: 0.05em;
+  }
+  #logo { max-height: 52px; max-width: 170px; margin: 0 auto 12px; display: block; }
+  #title { font-size: 23px; font-weight: 700; margin: 0 0 8px; }
+  #hint { color: var(--muted); font-size: 14px; line-height: 1.5; margin: 0 0 22px; }
+  #startBtn {
+    width: 100%;
+    border: 0;
+    border-radius: 16px;
+    background: var(--accent);
+    color: #181200;
+    font-size: 16px;
+    font-weight: 800;
+    padding: 15px 24px;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(245, 180, 0, 0.3);
+  }
+  #startBtn:disabled { opacity: 0.5; box-shadow: none; }
+  #err { color: #fca5a5; font-size: 13px; margin: 12px 0 0; min-height: 1em; }
+
+  /* 2. STORIES AR USLUBIDAGI KAMERA HUD */
+  #hud {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    pointer-events: none;
+    display: none;
+  }
+  #hud.on { display: block; }
+
+  /* Yuqori chap va o'ng dumaloq tugmalar */
+  .top-controls {
+    position: absolute;
+    top: calc(16px + env(safe-area-inset-top));
+    left: 18px;
+    right: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .right-controls { display: flex; gap: 10px; pointer-events: auto; }
+  .circle-btn {
+    pointer-events: auto;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: var(--circle-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.28);
+    transition: transform 0.15s;
+  }
+  .circle-btn:active { transform: scale(0.92); }
+  .circle-btn svg { width: 22px; height: 22px; }
+  .info-italic {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-weight: 700;
+    font-size: 22px;
+    line-height: 1;
+  }
+
+  /* Yuqori-o'rta yo'riqnoma kapsulasi */
+  #statusPill {
+    position: absolute;
+    top: calc(110px + env(safe-area-inset-top));
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(82vw, 320px);
+    background: var(--pill-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 26px;
+    padding: 16px 22px;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.35;
+    color: #fff;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+  #statusPill.off {
+    opacity: 0;
+    transform: translate(-50%, -10px);
+  }
+
+  /* Markazdagi oltin hoshiyali telefon + rasm ikonkasi */
+  #guidePhone {
+    position: absolute;
+    left: 50%;
+    top: 52%;
+    transform: translate(-50%, -50%);
+    width: 112px;
+    height: 205px;
+    border-radius: 22px;
+    border: 3px solid var(--accent);
+    background: rgba(55, 55, 60, 0.58);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.35);
+    animation: phoneFloat 2.8s ease-in-out infinite;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+  #guidePhone.off {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.88);
+  }
+  #guidePhone svg {
+    width: 44px;
+    height: 44px;
+    color: #fff;
+  }
+  @keyframes phoneFloat {
+    0%, 100% { transform: translate(-50%, -50%) rotate(-2deg) scale(1); }
+    50%      { transform: translate(-50%, -53%) rotate(2deg) scale(1.03); }
+  }
+
+  /* Pastki markazdagi katta dumaloq tugma (Shutter style) */
+  .bottom-bar {
+    position: absolute;
+    bottom: calc(26px + env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: auto;
+  }
+  #shutterBtn {
+    width: 66px;
+    height: 66px;
+    border-radius: 50%;
+    border: 3px solid rgba(255, 255, 255, 0.9);
+    background: rgba(0, 0, 0, 0.25);
+    padding: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+    transition: transform 0.15s;
+  }
+  #shutterBtn:active { transform: scale(0.9); }
+  #shutterBtn span {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: #ef233c;
+  }
+
+  /* Modal (Menyu va Qo'llanma oynasi) */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-backdrop[hidden] { display: none !important; }
+  .modal-box {
+    width: 100%;
+    max-width: 340px;
+    background: #181920;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 22px;
+    padding: 22px;
+    color: #fff;
+    text-align: center;
+  }
+  .modal-box h3 { margin: 0 0 8px; font-size: 18px; color: var(--accent); }
+  .modal-box p { margin: 0 0 16px; font-size: 14px; color: #cbd5e1; line-height: 1.5; }
+  .modal-close {
+    width: 100%;
+    border: 0;
+    border-radius: 12px;
+    background: var(--accent);
+    color: #181200;
+    font-weight: 700;
+    padding: 11px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  .spin {
+    width: 15px; height: 15px;
+    border: 2px solid rgba(255,255,255,0.35);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    display: inline-block;
+    vertical-align: -2px;
+    margin-right: 8px;
+    animation: r 0.75s linear infinite;
+  }
+  @keyframes r { to { transform: rotate(360deg); } }
+
+  a-scene, .a-canvas {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    background: transparent !important;
+    z-index: 2 !important;
+  }
+  body > video:not(#player) {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    z-index: 1 !important;
+  }
+</style>
+</head>
+<body>
+
+<div id="intro">
+  <div class="intro-card">
+    <div class="brand-tag">M_Visuals AR</div>
+    <img id="logo" src="/static/brand/logo.svg" alt="" onerror="this.style.display='none'">
+    <h1 id="title">Yuklanmoqda…</h1>
+    <p id="hint">Kamerani yoqing va albomdagi suratlarni jonlantiring.</p>
+    <button id="startBtn" disabled>Kamerani ochish</button>
+    <p id="err"></p>
+  </div>
+</div>
+
+<div id="hud">
+  <div class="top-controls">
+    <button class="circle-btn" id="menuBtn" aria-label="Menyu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+        <line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/>
+      </svg>
+    </button>
+
+    <div class="right-controls">
+      <button class="circle-btn" id="soundBtn" aria-label="Ovoz"></button>
+      <button class="circle-btn" id="infoBtn" aria-label="Ma'lumot">
+        <span class="info-italic">i</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="statusPill">Kamerani albomdagi<br>istalgan rasmga qarating</div>
+
+  <div id="guidePhone">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="5" width="14" height="14" rx="2.5"/>
+      <circle cx="8" cy="10" r="1.3" fill="currentColor"/>
+      <path d="M4 17l4-4 3 3 2.5-2.5L17 17"/>
+      <path d="M19 8v9a2 2 0 0 1-2 2H8"/>
+    </svg>
+  </div>
+
+  <div class="bottom-bar">
+    <button id="shutterBtn" aria-label="Qayta fokuslash"><span></span></button>
+  </div>
+</div>
+
+<!-- Info / Menyu oynasi -->
+<div id="modal" class="modal-backdrop" hidden>
+  <div class="modal-box">
+    <h3 id="modalTitle">M_Visuals AR</h3>
+    <p id="modalText">Albomdagi suratni yorug‘ joyda tekis tuting va telefon kamerasini rasmga qarating — surat jonlanadi.</p>
+    <button class="modal-close" id="modalClose">Tushunarli</button>
+  </div>
+</div>
+
+<video id="player" playsinline webkit-playsinline loop preload="auto" crossorigin="anonymous"
+       style="position:fixed;left:-9999px;top:0;width:2px;height:2px;opacity:0"></video>
+
+<script src="/static/vendor/aframe-v1.5.0.min.js"></script>
+<script src="/static/vendor/mindar/mindar-image-aframe.prod.js"></script>
+<script>
+(() => {
+  "use strict";
+  const qs = new URLSearchParams(location.search);
+  const FILTER_MIN_CF = qs.get("cf") || "0.001";
+  const FILTER_BETA   = qs.get("beta") || "1000";
+  const SILENT_MP4 = "data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDEAAAWzbW9vdgAAAGxtdmhkAAAAAAAAAAAAAAAAAAAD6AAAASwAAQAAAQAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAAAmB0cmFrAAAAXHRraGQAAAADAAAAAAAAAAAAAAABAAAAAAAAASwAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAAEAAAABAAAAAAAAkZWR0cwAAABxlbHN0AAAAAAAAAAEAAAEsAAAAAAABAAAAAAHYbWRpYQAAACBtZGhkAAAAAAAAAAAAAAAAAAAoAAAADABVxAAAAAAALWhkbHIAAAAAAAAAAHZpZGUAAAAAAAAAAAAAAABWaWRlb0hhbmRsZXIAAAABg21pbmYAAAAUdm1oZAAAAAEAAAAAAAAAAAAAACRkaW5mAAAAHGRyZWYAAAAAAAAAAQAAAAx1cmwgAAAAAQAAAUNzdGJsAAAAt3N0c2QAAAAAAAAAAQAAAKdhdmMxAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAEAAQABIAAAASAAAAAAAAAABFUxhdmM2MC4zMS4xMDIgbGlieDI2NAAAAAAAAAAAAAAAGP//AAAALWF2Y0MBQsAK/+EAFmdCwAraEJsBEAAAAwAQAAADAUDxImoBAARozg/IAAAAEHBhc3AAAAABAAAAAQAAABRidHJ0AAAAAAAARlAAAEZQAAAAGHN0dHMAAAAAAAAAAQAAAAMAAAQAAAAAFHN0c3MAAAAAAAAAAQAAAAEAAAAcc3RzYwAAAAAAAAABAAAAAQAAAAEAAAABAAAAIHN0c3oAAAAAAAAAAAAAAAMAAAKPAAAACgAAAAoAAAAcc3RjbwAAAAAAAAADAAAF+AAACJMAAAilAAACfXRyYWsAAABcdGtoZAAAAAMAAAAAAAAAAAAAAAIAAAAAAAABLAAAAAAAAAAAAAAAAQEAAAAAAQAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAACRlZHRzAAAAHGVsc3QAAAAAAAAAAQAAASwAAAQAAAEAAAAAAfVtZGlhAAAAIG1kaGQAAAAAAAAAAAAAAAAAAFYiAAAd11XEAAAAAAAtaGRscgAAAAAAAAAAc291bgAAAAAAAAAAAAAAAFNvdW5kSGFuZGxlcgAAAAGgbWluZgAAABBzbWhkAAAAAAAAAAAAAAAkZGluZgAAABxkcmVmAAAAAAAAAAEAAAAMdXJsIAAAAAEAAAFkc3RibAAAAH5zdHNkAAAAAAAAAAEAAABubXA0YQAAAAAAAAABAAAAAAAAAAAAAQAQAAAAAFYiAAAAAAA2ZXNkcwAAAAADgICAJQACAASAgIAXQBUAAAAAAD6AAAAEawWAgIAFE4hW5QAGgICAAQIAAAAUYnRydAAAAAAAAD6AAAAEawAAACBzdHRzAAAAAAAAAAIAAAAHAAAEAAAAAAEAAAHXAAAANHN0c2MAAAAAAAAAAwAAAAEAAAABAAAAAQAAAAIAAAADAAAAAQAAAAMAAAACAAAAAQAAADRzdHN6AAAAAAAAAAAAAAAIAAAAFQAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAgc3RjbwAAAAAAAAAEAAAF4wAACIcAAAidAAAIrwAAABpzZ3BkAQAAAHJvbGwAAAACAAAAAf//AAAAHHNiZ3AAAAAAcm9sbAAAAAEAAAAIAAAAAQAAAGJ1ZHRhAAAAWm1ldGEAAAAAAAAAIWhkbHIAAAAAAAAAAG1kaXJhcHBsAAAAAAAAAAAAAAAALWlsc3QAAAAlqXRvbwAAAB1kYXRhAAAAAQAAAABMYXZmNjAuMTYuMTAwAAAACGZyZWUAAALcbWRhdN4CAExhdmM2MC4zMS4xMDIAAjBADgAAAm4GBf//atxF6b3m2Ui3lizYINkj7u94MjY0IC0gY29yZSAxNjQgcjMxMDggMzFlMTlmOSAtIEguMjY0L01QRUctNCBBVkMgY29kZWMgLSBDb3B5bGVmdCAyMDAzLTIwMjMgLSBodHRwOi8vd3d3LnZpZGVvbGFuLm9yZy94MjY0Lmh0bWwgLSBvcHRpb25zOiBjYWJhYz0wIHJlZj0xIGRlYmxvY2s9MTowOjAgYW5hbHlzZT0weDE6MHgxIG1lPWhleCBzdWJtZT0yIHBzeT0xIHBzeV9yZD0xLjAwOjAuMDAgbWl4ZWRfcmVmPTAgbWVfcmFuZ2U9MTYgY2hyb21hX21lPTEgdHJlbGxpcz0wIDh4OGRjdD0wIGNxbT0wIGRlYWR6b25lPTIxLDExIGZhc3RfcHNraXA9MSBjaHJvbWFfcXBfb2Zmc2V0PTAgdGhyZWFkcz0yIGxvb2thaGVhZF90aHJlYWRzPTEgc2xpY2VkX3RocmVhZHM9MCBucj0wIGRlY2ltYXRlPTEgaW50ZXJsYWNlZD0wIGJsdXJheV9jb21wYXQ9MCBjb25zdHJhaW5lZF9pbnRyYT0wIGJmcmFtZXM9MCB3ZWlnaHRwPTAga2V5aW50PTI1MCBrZXlpbnRfbWluPTEwIHNjZW5lY3V0PTQwIGludHJhX3JlZnJlc2g9MCByY19sb29rYWhlYWQ9MTAgcmM9Y3JmIG1idHJlZT0xIGNyZj0yMy4wIHFjb21wPTAuNjAgcXBtaW49MCBxcG1heD02OSBxcHN0ZXA9NCBpcF9yYXRpbz0xLjQwIGFxPTE6MS4wMACAAAAAGWWIhA////w9FAAEgXycnJ1111111111114BGCAHARggBwEYIAcAAAAGQZogO8IwARggBwEYIAcAAAAGQZpAN8IwARggBwEYIAc=";
+
+  const ICON_ON  = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`;
+  const ICON_OFF = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`;
+
+  const $ = (id) => document.getElementById(id);
+  const intro = $("intro"), startBtn = $("startBtn"), errEl = $("err"), titleEl = $("title");
+  const hud = $("hud"), statusPill = $("statusPill"), guidePhone = $("guidePhone");
+  const video = $("player");
+
+  const slug = location.pathname.split("/").filter(Boolean).pop();
+  let project = null, sceneEl = null, currentIdx = -1, pauseTimer = null, wantSound = true;
+
+  const setStatus = (html, show = true) => {
+    statusPill.innerHTML = html;
+    statusPill.classList.toggle("off", !show);
+  };
+  const fail = (msg) => { errEl.textContent = msg; startBtn.disabled = false; startBtn.textContent = "Qayta urinish"; };
+  const inAppBrowser = /Instagram|FBAN|FBAV|Line\/|MiuiBrowser.*Telegram/i.test(navigator.userAgent);
+
+  async function load() {
+    try {
+      const r = await fetch(`/api/p/${encodeURIComponent(slug)}`);
+      if (!r.ok) throw new Error(r.status === 404 ? "Bu albom topilmadi yoki o'chirilgan." : "Server xatosi.");
+      project = await r.json();
+    } catch (e) {
+      titleEl.textContent = "Xatolik";
+      errEl.textContent = e.message || "Ulanib bo'lmadi.";
+      return;
+    }
+    document.title = project.name + " · M_Visuals AR";
+    titleEl.textContent = project.name;
+    buildScene();
+    startBtn.disabled = false;
+  }
+
+  function buildScene() {
+    sceneEl = document.createElement("a-scene");
+    sceneEl.setAttribute("mindar-image",
+      `imageTargetSrc: ${project.mind_url}; autoStart: false; maxTrack: 1; ` +
+      `filterMinCF: ${FILTER_MIN_CF}; filterBeta: ${FILTER_BETA}; ` +
+      `uiLoading: no; uiScanning: no; uiError: no;`);
+    sceneEl.setAttribute("color-space", "sRGB");
+    sceneEl.setAttribute("renderer", "alpha: true; colorManagement: true; physicallyCorrectLights: true; antialias: false");
+    sceneEl.setAttribute("vr-mode-ui", "enabled: false");
+    sceneEl.setAttribute("device-orientation-permission-ui", "enabled: false");
+
+    const cam = document.createElement("a-camera");
+    cam.setAttribute("position", "0 0 0");
+    cam.setAttribute("look-controls", "enabled: false");
+    cam.setAttribute("wasd-controls", "enabled: false");
+    sceneEl.appendChild(cam);
+
+    project.targets.forEach((t) => {
+      if (!t.video_url) return;
+      const anchor = document.createElement("a-entity");
+      anchor.setAttribute("mindar-image-target", `targetIndex: ${t.index}`);
+      const plane = document.createElement("a-plane");
+      plane.setAttribute("width", "1");
+      plane.setAttribute("height", String(t.aspect));
+      plane.setAttribute("position", "0 0 0.001");
+      plane.setAttribute("visible", "false");
+      anchor.appendChild(plane);
+      anchor.addEventListener("targetFound", () => onFound(t, plane));
+      anchor.addEventListener("targetLost", () => onLost(plane));
+      sceneEl.appendChild(anchor);
+    });
+
+    sceneEl.addEventListener("arError", () => {
+      showIntroAgain("Kameraga ruxsat berilmadi. Brauzer sozlamalaridan kameraga ruxsat bering" +
+        (inAppBrowser ? " yoki sahifani Safari/Chrome'da oching." : "."));
+    });
+    document.body.appendChild(sceneEl);
+  }
+
+  function bindTexture(plane) {
+    if (!plane.dataset.bound) {
+      plane.setAttribute("material", { shader: "flat", src: video, side: "double", transparent: false });
+      plane.dataset.bound = "1";
+    }
+  }
+
+  function onFound(t, plane) {
+    clearTimeout(pauseTimer);
+    guidePhone.classList.add("off");
+    if (currentIdx !== t.index) {
+      currentIdx = t.index;
+      setStatus('<span class="spin"></span>Video yuklanmoqda…');
+      video.src = t.video_url;
+      video.currentTime = 0;
+      sceneEl.querySelectorAll("a-plane").forEach((p) => p.setAttribute("visible", "false"));
+    }
+    bindTexture(plane);
+    video.muted = !wantSound;
+    const p = video.play();
+    if (p && p.catch) p.catch(() => {
+      video.muted = true; updateSoundIcon(); video.play().catch(() => {});
+    });
+    const show = () => { plane.setAttribute("visible", "true"); setStatus("", false); };
+    if (video.readyState >= 3 && !video.paused) show();
+    else video.addEventListener("playing", show, { once: true });
+  }
+
+  function onLost(plane) {
+    clearTimeout(pauseTimer);
+    pauseTimer = setTimeout(() => {
+      video.pause();
+      guidePhone.classList.remove("off");
+      setStatus("Kamerani albomdagi<br>istalgan rasmga qarating");
+    }, 400);
+  }
+
+  startBtn.addEventListener("click", async () => {
+    errEl.textContent = "";
+    startBtn.disabled = true;
+    startBtn.textContent = "Kamera yoqilmoqda…";
+
+    try {
+      video.src = SILENT_MP4; video.muted = false;
+      await video.play(); video.pause();
+    } catch (_) { wantSound = false; video.muted = true; }
+    updateSoundIcon();
+
+    try {
+      await sceneEl.systems["mindar-image-system"].start();
+      intro.classList.add("hide");
+      hud.classList.add("on");
+      setStatus("Kamerani albomdagi<br>istalgan rasmga qarating");
+    } catch (e) {
+      showIntroAgain("Kamerani yoqib bo'lmadi. Kameraga ruxsat bering" +
+        (inAppBrowser ? " yoki sahifani Safari/Chrome'da oching." : "."));
+    }
+  });
+
+  function showIntroAgain(msg) {
+    intro.classList.remove("hide");
+    hud.classList.remove("on");
+    fail(msg);
+  }
+
+  const soundBtn = $("soundBtn");
+  function updateSoundIcon() { soundBtn.innerHTML = (video.muted || !wantSound) ? ICON_OFF : ICON_ON; }
+  updateSoundIcon();
+  soundBtn.addEventListener("click", () => {
+    wantSound = video.muted;
+    video.muted = !wantSound;
+    updateSoundIcon();
+  });
+
+  $("menuBtn").onclick = () => {
+    $("modalTitle").textContent = project ? project.name : "M_Visuals AR";
+    $("modalText").textContent = `Albomdagi suratlar soni: ${project ? project.targets.length : 0} ta. Brend: M_Visuals AR.`;
+    $("modal").hidden = false;
+  };
+  $("infoBtn").onclick = () => {
+    $("modalTitle").textContent = "Qanday ishlatiladi?";
+    $("modalText").textContent = "Albom sahifasini yorug‘ joyda tekis tuting va telefon kamerasini suratga qarating. Rasm ustida video avtomatik jonlanadi.";
+    $("modal").hidden = false;
+  };
+  $("modalClose").onclick = () => { $("modal").hidden = true; };
+  $("modal").onclick = (e) => { if (e.target === $("modal")) $("modal").hidden = true; };
+
+  $("shutterBtn").onclick = () => {
+    if (currentIdx >= 0 && video.src) {
+      video.currentTime = 0;
+      video.play().catch(() => {});
+    }
+  };
+
+  video.addEventListener("waiting", () => { if (!video.paused && currentIdx >= 0) setStatus('<span class="spin"></span>Yuklanmoqda…'); });
+  video.addEventListener("playing", () => setStatus("", false));
+
+  load();
+})();
+</script>
+</body>
+</html>
